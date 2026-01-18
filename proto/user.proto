@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package user;
+option go_package = "proto/;calculatorpb";
+
+enum Gender{
+  GENDER_UNSPECIFIED = 0;
+  Male = 1;
+  Female = 2;
+  Others = 3;
+
+}
+
+message Contact{
+  string number = 1;
+}
+
+message User{
+  string uname = 1;
+  string pwd = 2;
+  Gender gender = 3;
+  repeated Contact contact = 4;
+  map<string, string> mymap = 5;
+
+}
+
+message CreateRes{
+  string uname = 1;
+}
+
+message LoginReq{
+  string uname = 1;
+  string pwd = 2;
+}
+
+message LoginRes{
+  string token = 1;
+}
+
+message LogoutReq{
+  string uname = 1;
+}
+
+message LogoutRes{
+  string message = 1;
+}
+
+service UserService{
+  rpc CreateUser(User) returns (CreateRes);
+  rpc login(LoginReq) returns (LoginRes);
+  rpc logout(LogoutReq) returns (LogoutRes);
+}
